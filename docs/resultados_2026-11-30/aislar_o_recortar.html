@@ -1,0 +1,258 @@
+<title>Aislar o recortar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: una columna de lectura (~68ch) con figuras que se ensanchan; cada sección = una diferencia entre A y B. */
+:root{
+  --bg:#f6f7fa; --surface:#ffffff; --fg:#1b1f2a; --muted:#5b6275; --line:#dde1ea;
+  --accent:#4b3fa8;           /* violeta del mapa de fase */
+  --a:#3d5a98; --b20:#c4622d; --b40:#1f8a7a; --warn:#9a6a00; --warn-bg:#fff5dc;
+  --q-bg:#eeecfb;
+  --f-display:"Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12141b; --surface:#1a1d27; --fg:#e6e8ef; --muted:#9aa1b5; --line:#2c3040;
+  --accent:#a99cff; --a:#8aa7e6; --b20:#f0915c; --b40:#55c7b5; --warn:#f2c35b; --warn-bg:#2b2412; --q-bg:#221f3a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12141b; --surface:#1a1d27; --fg:#e6e8ef; --muted:#9aa1b5; --line:#2c3040;
+  --accent:#a99cff; --a:#8aa7e6; --b20:#f0915c; --b40:#55c7b5; --warn:#f2c35b; --warn-bg:#2b2412; --q-bg:#221f3a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2.5rem 4rem}
+main{max-width:68rem;margin:0 auto;display:grid;gap:3rem}
+.read{max-width:42rem}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,5vw,2.9rem);letter-spacing:-.01em}
+h2{font-size:1.55rem;margin-bottom:.6rem}
+h3{font-size:1.1rem;margin:1.4rem 0 .4rem}
+p{margin:.6rem 0}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.12rem;color:var(--muted);max-width:42rem;margin-top:.8rem}
+code,.mono{font-family:var(--f-mono);font-size:.92em}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:.78rem;padding:.05rem .45rem;border-radius:4px;color:#fff;vertical-align:1px}
+.tA{background:var(--a)} .tB20{background:var(--b20)} .tB40{background:var(--b40)}
+section{display:grid;gap:.4rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-family:var(--f-mono);font-size:.82rem;color:var(--muted);margin-top:1rem}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-top:.6rem}
+.three > div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;min-width:0}
+.three b{font-family:var(--f-display);font-size:1.05rem;display:block;margin-bottom:.3rem}
+.three p{margin:0;color:var(--muted);font-size:.95rem}
+.diagram{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem}
+.diagram svg{display:block;min-width:640px;width:100%;height:auto}
+.diagram text{font-family:var(--f-body);fill:var(--fg)}
+.diagram .small{font-size:12px;fill:var(--muted)}
+figure{margin:.8rem 0 0}
+.strip{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:.5rem}
+.strip img{display:block;max-width:none;width:1072px}
+.cols{display:grid;grid-template-columns:repeat(6,1fr);width:1072px;font-family:var(--f-mono);font-size:.74rem;color:#4a5060;text-align:center;padding-bottom:.25rem}
+.rowlab{font-family:var(--f-mono);font-size:.78rem;color:#4a5060;padding:.35rem 0 .15rem}
+figcaption{font-size:.9rem;color:var(--muted);margin-top:.5rem;max-width:42rem}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;font-size:.93rem;min-width:36rem;width:100%}
+th,td{padding:.5rem .7rem;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font-family:var(--f-mono);font-size:.78rem;font-weight:500;color:var(--muted);letter-spacing:.03em}
+td.num{font-family:var(--f-mono)}
+tr.hl td{background:var(--q-bg)}
+.note{background:var(--warn-bg);border-left:3px solid var(--warn);padding:.8rem 1rem;border-radius:0 6px 6px 0;font-size:.95rem}
+.note b{color:var(--warn)}
+.q{background:var(--q-bg);border-radius:8px;padding:1rem 1.2rem}
+.q .eyebrow{color:var(--accent)}
+.q p{margin:.4rem 0 0}
+pre.eq{font-family:var(--f-mono);font-size:.9rem;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;overflow-x:auto;margin:.6rem 0;line-height:1.55}
+ul,ol{margin:.4rem 0;padding-left:1.3rem} li{margin:.25rem 0}
+.status{font-family:var(--f-mono);font-size:.75rem;padding:.1rem .5rem;border-radius:999px;border:1px solid currentColor}
+.ok{color:var(--b40)} .open{color:var(--b20)}
+footer{font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1.2rem}
+a{color:var(--accent)}
+</style>
+
+<main>
+<header class="read" style="max-width:52rem">
+  <div class="eyebrow">FPM · LEC-IFIBA · análisis del 20/11/2026, notas del 30/11</div>
+  <h1>Aislar o recortar</h1>
+  <p class="lede">Si reconstruís una ventanita alrededor de una partícula, ¿obtenés la misma partícula que si reconstruís un campo grande y la recortás después? Esta página junta las diferencias grandes entre los dos caminos y deja abiertas las que todavía no se entienden.</p>
+  <div class="meta">
+    <span>toma 2026-11-18.2048ms</span><span>rojo λ 0.63 µm</span><span>21×21 LEDs</span><span>z 143.5 mm</span><span>NA 0.0747</span><span>160 épocas</span><span>15 partículas</span>
+  </div>
+</header>
+
+<section class="read" style="max-width:68rem">
+  <h2>Los dos caminos</h2>
+  <div class="diagram" role="img" aria-label="Diagrama: camino A reconstruye 200 px y recorta después; camino B recorta 20 o 40 px crudos y reconstruye la ventana sola">
+  <svg viewBox="0 0 760 250">
+    <!-- A -->
+    <text x="10" y="22" style="font-weight:600;fill:var(--a)">A · reconstruir grande, recortar después</text>
+    <rect x="10" y="38" width="110" height="80" rx="3" fill="none" stroke="var(--muted)" stroke-dasharray="4 3"/>
+    <circle cx="65" cy="78" r="6" fill="var(--fg)"/>
+    <text x="10" y="134" class="small">441 imágenes crudas</text><text x="10" y="149" class="small">200×200 px (258 µm)</text>
+    <path d="M130 78 H210" stroke="var(--a)" stroke-width="2" fill="none" marker-end="url(#ha)"/>
+    <text x="140" y="68" class="small">FPM</text>
+    <rect x="220" y="38" width="110" height="80" rx="3" fill="var(--a)" fill-opacity=".14" stroke="var(--a)"/>
+    <circle cx="275" cy="78" r="6" fill="var(--fg)"/>
+    <rect x="262" y="65" width="26" height="26" fill="none" stroke="var(--a)" stroke-width="2"/>
+    <text x="220" y="134" class="small">objeto complejo</text><text x="220" y="149" class="small">de 258 µm</text>
+    <path d="M340 78 H420" stroke="var(--a)" stroke-width="2" fill="none" marker-end="url(#ha)"/>
+    <text x="350" y="68" class="small">ventana</text>
+    <rect x="430" y="52" width="52" height="52" rx="3" fill="var(--a)" fill-opacity=".14" stroke="var(--a)" stroke-width="2"/>
+    <circle cx="456" cy="78" r="6" fill="var(--fg)"/>
+    <!-- B -->
+    <text x="10" y="186" style="font-weight:600;fill:var(--b20)">B · recortar crudo, reconstruir solo eso</text>
+    <rect x="10" y="198" width="44" height="44" rx="3" fill="none" stroke="var(--muted)" stroke-dasharray="4 3"/>
+    <circle cx="32" cy="220" r="6" fill="var(--fg)"/>
+    <text x="64" y="216" class="small">441 crudas de 20×20 px (26 µm, B20)</text>
+    <text x="64" y="232" class="small">o 40×40 px (52 µm, B40)</text>
+    <path d="M300 220 H420" stroke="var(--b20)" stroke-width="2" fill="none" marker-end="url(#hb)"/>
+    <text x="320" y="210" class="small">FPM sobre la ventana</text>
+    <rect x="430" y="194" width="52" height="52" rx="3" fill="var(--b20)" fill-opacity=".14" stroke="var(--b20)" stroke-width="2"/>
+    <circle cx="456" cy="220" r="6" fill="var(--fg)"/>
+    <!-- compare -->
+    <path d="M492 78 C560 78 560 150 600 150" stroke="var(--muted)" fill="none"/>
+    <path d="M492 220 C560 220 560 150 600 150" stroke="var(--muted)" fill="none"/>
+    <rect x="600" y="122" width="150" height="56" rx="6" fill="var(--surface)" stroke="var(--line)"/>
+    <text x="614" y="146" style="font-weight:600">misma partícula,</text>
+    <text x="614" y="164" class="small">misma ventana: comparar</text>
+    <defs>
+      <marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--a)"/></marker>
+      <marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--b20)"/></marker>
+    </defs>
+  </svg>
+  </div>
+  <p class="read">Las dos se comparan con la <b>misma función</b>, en el mismo centro físico: apertura de radio 6 µm, fondo medido en el anillo de 8–11 µm. El <b>control</b> es comparar A con A′: la misma partícula cuando cae en dos recortes A distintos. Ese control da el ruido "natural" entre dos reconstrucciones buenas.</p>
+</section>
+
+<section class="read">
+  <h2>Las tres diferencias, en corto</h2>
+  <div class="three" style="max-width:68rem">
+    <div><b>1 · B20 pierde el fondo</b><p>El fondo de B20 queda en 0.24 del de A. La partícula aparece con el contraste invertido: clara donde A la muestra oscura.</p></div>
+    <div><b>2 · B40 lo recupera</b><p>Con 40 px, el fondo vuelve (1.00) y el error relativo cae a 0.051, casi igual al control (0.043).</p></div>
+    <div><b>3 · El detalle fino no coincide</b><p>La correlación de la estructura fina queda en 0.66–0.68 tanto en B20 como en B40. El control da 0.91. <span class="status open">abierto</span></p></div>
+  </div>
+</section>
+
+<section>
+  <div class="read">
+    <h2>1 · Con 20 px se pierde el fondo</h2>
+    <p>Esta es la diferencia más grande, y aparece en las 15 partículas. La <b>forma</b> y la <b>posición</b> coinciden: el desplazamiento mediano entre A y B es de 0.13 µm. Lo que falla es el nivel de fondo. Cuando cada imagen se normaliza por su propio fondo, en B20 la partícula sale clara donde en A es oscura.</p>
+    <p>La columna "fase A−B" de abajo muestra una <b>silla de fase</b> de baja frecuencia que cruza toda la ventana: B20 tiene una rampa lenta que A no tiene.</p>
+  </div>
+  <figure>
+    <div class="strip">
+      <div class="cols"><span>A · |o|/fondo</span><span>B · |o|/fondo</span><span>A · fase − fondo</span><span>B · fase − fondo</span><span>fase A−B</span><span>amp A−B</span></div>
+      <div class="rowlab">P07, B20</div>
+      <img src="img/B20_P07.png" alt="P07: A y B20 lado a lado. B20 sale clara con fondo distinto y una silla de fase en la diferencia">
+      <div class="rowlab">P07, B40</div>
+      <img src="img/B40_P07.png" alt="P07: A y B40 lado a lado, casi idénticas, diferencias pequeñas">
+    </div>
+    <figcaption>Partícula P07, la misma en las dos filas. Arriba B20: fondo perdido, contraste invertido, silla de fase en A−B. Abajo B40: A y B casi no se distinguen y las diferencias quedan concentradas en la partícula. Recorte de <code>fig_grilla_B20.png</code> / <code>fig_grilla_B40.png</code>, con la misma escala de color en cada columna.</figcaption>
+  </figure>
+
+  <div class="read">
+    <h3>Por qué podría pasar (sin verificar)</h3>
+    <p>Hay tres mecanismos que empujan en la misma dirección. Los números son cuentas de escala, no mediciones:</p>
+    <ul>
+      <li><b>Pocas muestras de Fourier.</b> Una ventana de N px crudos tiene Δf = 1/(N · 1.29 µm). El radio de la pupila, NA/λ = 0.119 µm⁻¹, abarca entonces muy pocas muestras:
+        <pre class="eq">N = 20   →  Δf 0.039 µm⁻¹  →  ~29 muestras dentro de la pupila
+N = 40   →  Δf 0.019 µm⁻¹  →  ~117
+N = 200  →  Δf 0.0039 µm⁻¹ →  ~2900</pre>
+        Las frecuencias más bajas, DC incluido, quedan sostenidas por un puñado de muestras.</li>
+      <li><b>La PSF coherente no entra en la ventana.</b> El primer cero está en 0.61·λ/NA ≈ 5.1 µm y los anillos llegan a ~10 µm. En B20 la ventana tiene semilado 12.9 µm, así que el anillo de fondo (8–11 µm) ya está dentro del halo de la partícula. En B40 el semilado es 25.8 µm.</li>
+      <li><b>Bordes periódicos.</b> La FFT trata la ventana como si se repitiera. La luz de campo oscuro que la partícula manda más allá del borde reaparece por el lado opuesto.</li>
+    </ul>
+    <p>Las tres mejoran al pasar de 20 a 40 px, que es lo que se observa. Nada de esto se probó por separado.</p>
+  </div>
+</section>
+
+<section class="read">
+  <h2>2 · Con 40 px el fondo vuelve</h2>
+  <div class="tablewrap" style="max-width:68rem">
+  <table>
+    <thead><tr><th>medida (mediana, N = 15)</th><th><span class="tag tB20">B20</span></th><th><span class="tag tB40">B40</span></th><th>control A–A′ (N = 2)</th></tr></thead>
+    <tbody>
+      <tr><td>fondo B / A</td><td class="num">0.24</td><td class="num">1.00</td><td class="num">—</td></tr>
+      <tr><td>error relativo ‖A − B‖ / ‖A‖</td><td class="num">0.77</td><td class="num">0.051</td><td class="num">0.043</td></tr>
+      <tr><td>|S| B / A (integral compleja)</td><td class="num">5.9</td><td class="num">0.98</td><td class="num">0.95</td></tr>
+      <tr><td>ρ complejo (todo)</td><td class="num">0.49</td><td class="num">0.76</td><td class="num">0.92</td></tr>
+      <tr><td>Pearson amplitud</td><td class="num">0.02</td><td class="num">0.71</td><td class="num">0.83</td></tr>
+      <tr><td>Pearson fase</td><td class="num">0.38</td><td class="num">0.77</td><td class="num">—</td></tr>
+      <tr class="hl"><td>ρ_hp (solo estructura fina)</td><td class="num">0.66</td><td class="num">0.68</td><td class="num">0.91</td></tr>
+      <tr><td>energía de estructura fina B / A</td><td class="num">0.97</td><td class="num">0.98</td><td class="num">1.00</td></tr>
+      <tr><td>desplazamiento A↔B</td><td class="num">0.13 µm</td><td class="num">0.06 µm</td><td class="num">—</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Las medidas que dependen de las bajas frecuencias (fondo, error relativo, |S|, Pearson de amplitud) pasan de "mal" a "como el control". Las de estructura fina casi no se mueven. La <b>cantidad</b> de estructura fina siempre fue la correcta: su energía es 0.97–0.98 de la de A. Lo que no coincide es su <b>forma</b>.</p>
+</section>
+
+<section class="read">
+  <h2>3 · La estructura fina no coincide</h2>
+  <p>Esta es la diferencia que sigue sin entenderse. Para leerla hace falta saber qué mide cada número:</p>
+  <pre class="eq">d    = o / fondo − 1                       desvío relativo al fondo (0 donde no hay nada)
+h    = d − gauss(d, σ = 3 µm)               pasa-altos: deja lo que varía en ≲ 3 µm
+ρ_hp = | Σ h_A · conj(h_B) | / √( Σ|h_A|² · Σ|h_B|² )
+err  = ‖A − B‖ / ‖A‖                       sin pasa-altos, sensible a la escala</pre>
+  <p>Que ρ_hp valga 1 quiere decir que la forma fina es la misma, salvo una escala o una fase global. El error relativo, en cambio, suma <i>toda</i> la energía de la ventana, y casi toda esa energía es fondo.</p>
+
+  <div class="q">
+    <div class="eyebrow">Para pensar antes de seguir</div>
+    <p>¿Cómo pueden coincidir el error relativo de B40 y el del control (0.051 contra 0.043), y a la vez quedar tan lejos sus ρ_hp (0.68 contra 0.91)? ¿Qué parte del objeto domina cada número?</p>
+  </div>
+
+  <h3>Antes de interpretar 0.68 contra 0.91: ¿es una comparación justa?</h3>
+  <p>Releyendo <code>comparar2.py</code> aparecen tres diferencias de método entre B40 y el control. Ninguna está verificada. Cualquiera de ellas podría bajar ρ_hp sin que B40 esté reconstruyendo "mal":</p>
+  <div class="note"><b>Ventana distinta.</b> El control A–A′ se midió solo en la ventana de <b>20 px</b>. B40 se compara en <b>40 px</b>, que tiene 4 veces más área, casi toda fondo con su textura. No hay control A–A′ a 40 px.</div>
+  <div class="note"><b>Filtro contra tamaño del objeto.</b> El pasa-altos saca lo que varía más lento que ~3 µm, y la esfera mide 5 µm. ρ_hp mide sobre todo bordes, anillos y textura, no el cuerpo de la partícula.</div>
+  <div class="note"><b>Bordes del pasa-altos.</b> El filtro se aplica en modo <code>wrap</code>. La ventana de B es periódica de verdad porque se reconstruyó así, pero la de A es un pedazo cortado de algo más grande. En A el wrap junta bordes que no se tocan y eso crea estructura fina falsa en el perímetro.</div>
+  <p>Además, el control tiene <b>2 pares</b>, y solo 5 de las 15 "partículas" son esferas chicas y redondas. El resto son manchas de 14–21 µm.</p>
+
+  <div class="q">
+    <div class="eyebrow">La prueba que falta</div>
+    <p>Hay dos lecturas posibles. B40 reconstruye la estructura fina <b>distinta pero de forma reproducible</b> (un sesgo del método), o la reconstruye <b>con ruido</b>. ¿Qué comparación, con datos que ya existen (cada corrida guarda sus mitades A y B de LEDs), separa las dos?</p>
+  </div>
+</section>
+
+<section>
+  <div class="read">
+    <h2>Otras dos partículas</h2>
+    <p>P05 es una partícula mediana y oscura. P13 es de las chicas y redondas (3–5 µm), que son las que más se parecen a una esfera de 5 µm.</p>
+  </div>
+  <figure>
+    <div class="strip">
+      <div class="cols"><span>A · |o|/fondo</span><span>B · |o|/fondo</span><span>A · fase − fondo</span><span>B · fase − fondo</span><span>fase A−B</span><span>amp A−B</span></div>
+      <div class="rowlab">P05, B20</div><img src="img/B20_P05.png" alt="P05 con B20">
+      <div class="rowlab">P05, B40</div><img src="img/B40_P05.png" alt="P05 con B40">
+      <div class="rowlab">P13, B20</div><img src="img/B20_P13.png" alt="P13 con B20">
+      <div class="rowlab">P13, B40</div><img src="img/B40_P13.png" alt="P13 con B40">
+    </div>
+    <figcaption>El patrón es el mismo en todas: B20 tiene el fondo cambiado y B40 se ve casi igual a A. A simple vista, la diferencia en la estructura fina que mide ρ_hp no se nota.</figcaption>
+  </figure>
+</section>
+
+<section class="read">
+  <h2>Lo que C1 no ve</h2>
+  <p>Todas las reconstrucciones B20 <b>pasan C1</b>: 0.57 contra 0.93 sin FPM, cuando el criterio exige mejorar por lo menos 0.10. Pasan aunque el fondo esté mal en un factor 4. C1 compara la predicción con imágenes de LEDs que el ajuste no vio. Si esas imágenes también pueden reproducirse con un objeto equivocado en las bajas frecuencias, C1 no tiene cómo detectarlo.</p>
+  <div class="q">
+    <div class="eyebrow">Pregunta</div>
+    <p>Si dos objetos distintos explican igual de bien las imágenes que no se usaron, ¿qué te dice eso sobre lo que las mediciones de una ventana de 20 px determinan realmente?</p>
+  </div>
+</section>
+
+<section class="read">
+  <h2>Qué queda establecido y qué no</h2>
+  <ul>
+    <li><span class="status ok">sólido</span> 20 px no alcanza: pierde el fondo y las bajas frecuencias en 15 de 15 partículas.</li>
+    <li><span class="status ok">sólido</span> 40 px recupera el fondo, |S| y la amplitud hasta el nivel del control.</li>
+    <li><span class="status ok">sólido</span> La posición coincide en ~0.1 µm y la energía de la estructura fina es la misma.</li>
+    <li><span class="status open">abierto</span> La forma de la estructura fina (ρ_hp 0.68 contra 0.91). Primero hay que ver si la comparación es justa.</li>
+    <li><span class="status open">abierto</span> El volumen de fase. No se pudo medir: en A hay vórtices en 10 de 15 partículas y la amplitud llega a ≈ 0 en el centro.</li>
+    <li><span class="status open">abierto</span> Cuál de los tres mecanismos (muestreo, PSF, bordes) domina la pérdida de fondo a 20 px.</li>
+  </ul>
+</section>
+
+<footer class="read">
+  <p><b>Archivos.</b> <code>~/Documents/AleYLu/reconstrucciones/2026-11-20/aislar_vs_recortar/</code>: <code>README.md</code>, <code>PENDIENTE.md</code>, <code>tabla.csv</code>, <code>resultados.json</code>, <code>fig_grilla_B20.png</code>, <code>fig_grilla_B40.png</code>, <code>codigo/comparar2.py</code>. Resumen en el repo: <code>docs/resultados_2026-11-20/README.md</code> (commit 10ca04d).</p>
+  <p><b>Trazabilidad.</b> La pregunta (aislar contra recortar) y el pedido de correr B40 son de Lucas. El diseño de las medidas, las corridas y las figuras originales los hizo un agente el 20/11. Esta página la armó Claude el 30/11: la selección de partículas de ejemplo, la tabla comparativa y las tres dudas de método sobre ρ_hp (ventana del control, σ del filtro, bordes en <code>wrap</code>) son aportes de Claude, sin verificar. Las preguntas de los recuadros violeta las tiene que responder Lucas.</p>
+</footer>
+</main>
