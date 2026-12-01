@@ -1,0 +1,11 @@
+== precaptura centro: /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-20-muestra
+   LED objetivo (17, 15), ROI actual OffsetX 4032, OffsetY 3040, z 102 mm, paso 3538 px/LED, oscuro: nivel fijo 188
+  LEDs de borde a z 102 mm (radio BF esperado 1.26 pasos): [(16, 14), (16, 15), (16, 16), (17, 14), (17, 16), (18, 14), (18, 15), (18, 16)]
+  imágenes: central 5 ms; vecinos (16, 14):257ms, (16, 15):128ms, (16, 16):257ms, (17, 14):5ms, (17, 16):5ms, (18, 14):10ms, (18, 15):5ms, (18, 16):10ms
+  (a) modelo de borde, todos los vecinos: desvío (fila, col) = (+0.294, -0.002) pasos; R = 4161 px = 1.176 pasos (calibración 1.258 a z 102 mm), ancho w = 91 px
+  (b) simetría de pares de la cruz: fila -0.066 (+-0.003 mitades), col -0.010 (+-0.000 mitades)
+  EJE ÓPTICO en LED fila 16.934, columna 14.990  ->  desvío (-0.066, -0.010) pasos = (-234, -35) px de ROI  [fuente: fila (b), col (b)]
+  [CORREGIR] radio BF 1.176 pasos lejos de 1.258 (z 102 mm): ¿z mal anotado, el objetivo o el color? Rehacer la calibración de arcos (visionpoint) antes de confiar en px/paso.
+             (a) y (b) difieren 0.360 pasos: normal con el eje centrado (los arcos caen fuera del ROI y (a) es poco fiable); vale (b).
+  [CORREGIR] eje corrido 0.067 pasos de (17, 15). Mover el ROI: OffsetX 4032 -> 4064 (+32 px), OffsetY 3040 -> 3274 (+234 px), ya redondeados al incremento de la cámara; luego repetir este chequeo.
+  figura: /tmp/claude-1000/eje_entre_dias/b/2026-10-20-muestra.png   (9.7 s)

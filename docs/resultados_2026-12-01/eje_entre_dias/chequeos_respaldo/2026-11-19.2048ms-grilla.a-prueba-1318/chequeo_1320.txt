@@ -1,0 +1,101 @@
+==================================================================
+ Chequeo de: 2026-11-19.2048ms-grilla.a-prueba-1318   (30 LEDs; grilla 17x17 = 289)   19/11 13:20
+ darks: /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-11-19.2048ms-grilla.a-prueba-1318-dark
+ flat:  no encontrado
+ ROI:   OffsetX,OffsetY = 4160,1202  (de: captura.json)
+==================================================================
+
+---------- 1. CENTRADO ----------
+  (z 145.6 mm lejos de la calibración a 102 mm: se ajusta también px/paso)
+== precaptura centro: /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-11-19.2048ms-grilla.a-prueba-1318
+   LED objetivo (17, 15), ROI actual OffsetX 4160, OffsetY 1202, z 145.6 mm, paso 2479 px/LED, oscuro: carpeta
+  LEDs de borde a z 145.6 mm (radio BF esperado 1.80 pasos): [(15, 14), (15, 15), (15, 16), (16, 13), (16, 14), (16, 16), (16, 17), (17, 13), (17, 17), (18, 13), (18, 14), (18, 16), (18, 17), (19, 14), (19, 15), (19, 16)]
+  imágenes: central 8 ms; vecinos (15, 14):128ms, (15, 15):128ms, (15, 16):128ms, (16, 13):128ms, (16, 14):8ms, (16, 16):8ms, (16, 17):128ms, (17, 13):128ms, (17, 17):128ms, (18, 13):128ms, (18, 14):8ms, (18, 16):8ms, (18, 17):128ms, (19, 14):128ms, (19, 15):128ms, (19, 16):128ms
+  (a) modelo de borde, todos los vecinos: desvío (fila, col) = (+0.011, +0.001) pasos; R = 5340 px = 1.809 pasos (calibración 1.796 a z 145.6 mm), ancho w = 131 px, s = 2952 px/paso
+  (b) simetría de pares de la cruz: fila +0.066 (+-0.007 mitades), col +0.001 (+-0.001 mitades)
+  EJE ÓPTICO en LED fila 17.066, columna 15.001  ->  desvío (+0.066, +0.001) pasos = (+194, +2) px de ROI  [fuente: fila (b), col (b)]
+  [CORREGIR] eje corrido 0.066 pasos de (17, 15). Mover el ROI: OffsetX 4160 -> 4160 (+0 px), OffsetY 1202 -> 1008 (-194 px), ya redondeados al incremento de la cámara; luego repetir este chequeo.
+  figura: /home/chanoscopio/Documents/AleYLu/chequeos/2026-11-19.2048ms-grilla.a-prueba-1318/centro.png   (6.0 s)
+
+---------- 2. EXPOSICIÓN ----------
+== precaptura exposicion: /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-11-19.2048ms-grilla.a-prueba-1318
+   eje (17, 15); oscuros: 8 ms (189.1 cuentas, var/frame 7.1), 128 ms (189.2 cuentas, var/frame 7.1), 257 ms (189.3 cuentas, var/frame 7.2)
+  modelo de ruido por frame: var = 0.297*S + 7.1 cuentas^2 (valores por defecto 21/10)
+
+  LED       anillo clase  t[ms] fr  med[c/ms]  p99.9[c/ms]  sat[%]   SNR/frame(modelo|medido)
+  (17, 15)     0   BF        8  1     43.077      75.550   0.000    32.50 | -
+  (16, 15)     1   BF        8  1     44.785      72.293   0.000    33.18 | -
+  (17, 14)     1   BF        8  1     41.795      73.191   0.000    31.98 | -
+  (17, 16)     1   BF        8  1     45.122      75.370   0.000    33.31 | -
+  (18, 15)     1   BF        8  1     42.206      73.832   0.000    32.15 | -
+  (16, 14)     1   BF        8  1     43.925      66.652   0.000    32.84 | -
+  (16, 16)     1   BF        8  1     39.151      59.473   0.000    30.88 | -
+  (18, 14)     1   BF        8  1     44.367      76.780   0.000    33.01 | -
+  (18, 16)     1   BF        8  1     42.288      71.268   0.000    32.18 | -
+  (15, 14)     2   DF      128  1      0.780      10.009   0.000    16.46 | -
+  (15, 16)     2   DF      128  1      0.796      10.291   0.000    16.65 | -
+  (16, 13)     2   mixto   128  1      0.868      13.014   0.000    17.53 | -
+  (16, 17)     2   DF      128  1      0.788      10.546   0.000    16.55 | -
+  (18, 13)     2   mixto   128  1      0.912      14.850   0.000    18.04 | -
+  (18, 17)     2   mixto   128  1      0.998      11.934   0.000    19.02 | -
+  (19, 14)     2   mixto   128  1      1.040      16.141   0.000    19.48 | -
+  (19, 16)     2   mixto   128  1      1.059      14.732   0.000    19.68 | -
+  (17, 18)     3   DF      257  1      0.390       5.851   0.000    16.49 | -
+  (17, 19)     4   DF      257  1      0.231       3.400   0.000    11.93 | -
+  (17, 20)     5   DF      257  1      0.157       2.018   0.000     9.25 | -
+  (17, 21)     6   DF      257  1      0.104       1.391   0.000     6.89 | -
+  (17, 22)     7   DF      257  1      0.073       1.019   0.000     5.26 | -
+  (17, 23)     8   DF      257  1      0.051       0.727   0.000     3.94 | -
+  (24, 22)    10   DF      257  1      0.036       0.412   0.000     2.95 | -
+  (25, 22)    11   DF      257  1      0.029       0.361   0.000     2.42 | -
+  (25, 23)    11   DF      257  1      0.023       0.299   0.000     2.00 | -
+
+  [CORREGIR] BF (9 LEDs, limita (18, 14)): exposición recomendada 40 ms (p99.9 crudo -> ~3276); probado a 8 ms; SNR/frame mediana a 40 ms = 75
+
+  anillo  nLED  t_rec[ms]  limita    pico[c/ms]  SNR_pico/frame@t_rec  N(SNR>=3, tope 4)  SNR_energía/frame@t_rec   (pico = p99.9 de bloques 4x4 sobre oscuro; energía = diagnóstico)
+      2     8        205  (19, 14)      11.237                350.29     1                        106.18
+      3     1        566  (17, 18)       5.556                409.97     1                        118.56
+      4     1        973  (17, 19)       3.076                399.88     1                        113.65
+      5     1       1641  (17, 20)       1.920                410.37     1                        106.44
+      6     1       2048  (17, 21)       1.254                370.16     1                         95.33
+      7     1       2048  (17, 22)       0.933                318.86     1                         81.00
+      8     1       2048  (17, 23)       0.683                272.17     1                         65.37
+     10     1       2048  (24, 22)       0.373                199.71     1                         45.68
+     11     2       2048  (25, 22)       0.306                180.38     1                         40.34
+
+  [OK]       anillo 2: 205 ms, 1 frame alcanza (SNR de pico/frame 350.3).
+  [OK]       anillo 3: 566 ms, 1 frame alcanza (SNR de pico/frame 410.0).
+  [OK]       anillo 4: 973 ms, 1 frame alcanza (SNR de pico/frame 399.9).
+  [OK]       anillo 5: 1641 ms, 1 frame alcanza (SNR de pico/frame 410.4).
+  [OK]       anillo 6: 2048 ms, 1 frame alcanza (SNR de pico/frame 370.2).
+  [OK]       anillo 7: 2048 ms, 1 frame alcanza (SNR de pico/frame 318.9).
+  [OK]       anillo 8: 2048 ms, 1 frame alcanza (SNR de pico/frame 272.2).
+  [OK]       anillo 10: 2048 ms, 1 frame alcanza (SNR de pico/frame 199.7).
+  [OK]       anillo 11: 2048 ms, 1 frame alcanza (SNR de pico/frame 180.4).
+
+  plan para la próxima toma, por LED: tiempo [ms] / frames a promediar
+  fila\col      7      8      9     10     11     12     13     14     15     16     17     18     19     20     21     22     23
+         9 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1
+        10 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1
+        11 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1
+        12 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 1641/1 1641/1 1641/1 1641/1 1641/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1
+        13 2048/1 2048/1 2048/1 2048/1 2048/1 1641/1  973/1  973/1  973/1  973/1  973/1 1641/1 2048/1 2048/1 2048/1 2048/1 2048/1
+        14 2048/1 2048/1 2048/1 2048/1 1641/1  973/1  973/1  566/1  566/1  566/1  973/1  973/1 1641/1 2048/1 2048/1 2048/1 2048/1
+        15 2048/1 2048/1 2048/1 1641/1  973/1  973/1  566/1  205/1  205/1  205/1  566/1  973/1  973/1 1641/1 2048/1 2048/1 2048/1
+        16 2048/1 2048/1 2048/1 1641/1  973/1  566/1  205/1   40/1   40/1   40/1  205/1  566/1  973/1 1641/1 2048/1 2048/1 2048/1
+        17 2048/1 2048/1 2048/1 1641/1  973/1  566/1  205/1   40/1   40/1   40/1  205/1  566/1  973/1 1641/1 2048/1 2048/1 2048/1
+        18 2048/1 2048/1 2048/1 1641/1  973/1  566/1  205/1   40/1   40/1   40/1  205/1  566/1  973/1 1641/1 2048/1 2048/1 2048/1
+        19 2048/1 2048/1 2048/1 1641/1  973/1  973/1  566/1  205/1  205/1  205/1  566/1  973/1  973/1 1641/1 2048/1 2048/1 2048/1
+        20 2048/1 2048/1 2048/1 2048/1 1641/1  973/1  973/1  566/1  566/1  566/1  973/1  973/1 1641/1 2048/1 2048/1 2048/1 2048/1
+        21 2048/1 2048/1 2048/1 2048/1 2048/1 1641/1  973/1  973/1  973/1  973/1  973/1 1641/1 2048/1 2048/1 2048/1 2048/1 2048/1
+        22 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 1641/1 1641/1 1641/1 1641/1 1641/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1
+        23 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1
+        24 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1
+        25 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1 2048/1
+
+  figura: /home/chanoscopio/Documents/AleYLu/chequeos/2026-11-19.2048ms-grilla.a-prueba-1318/exposicion.png
+  tabla 17x17: /home/chanoscopio/Documents/AleYLu/chequeos/2026-11-19.2048ms-grilla.a-prueba-1318/exposicion.csv   (2.1 s)
+  Plan de tiempos y frames guardado en /home/chanoscopio/Documents/AleYLu/chequeos/plan_actual.csv
+  (lo usa iluminacion_con_toma_de_imagene.py con USAR_PLAN = True)
+
+  (toma de prueba: 30 LEDs, el control final se corre con la grilla completa de 289)

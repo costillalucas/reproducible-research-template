@@ -1,0 +1,10 @@
+/usr/bin/python3 /home/chanoscopio/Documents/LucasC/reproducible-research-template/scripts/precaptura.py centro /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-11-19.2048ms-sinmuestra.azul.1000 --offset 4160,1008 --z-mm 145.6 --png /tmp/claude-1000/eje_entre_dias/2026-11-19.2048ms-sinmuestra.azul.1000.png --color b --dark /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-11-19.2048ms-sinmuestra.azul.1000-dark
+
+  (z 145.6 mm lejos de la calibración a 102 mm: se ajusta también px/paso)
+== precaptura centro: /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-11-19.2048ms-sinmuestra.azul.1000
+   LED objetivo (17, 15), ROI actual OffsetX 4160, OffsetY 1008, z 145.6 mm, paso 2479 px/LED, oscuro: carpeta
+  LEDs de borde a z 145.6 mm (radio BF esperado 1.80 pasos): [(15, 14), (15, 15), (15, 16), (16, 13), (16, 14), (16, 16), (16, 17), (17, 13), (17, 17), (18, 13), (18, 14), (18, 16), (18, 17), (19, 14), (19, 15), (19, 16)]
+  (a) el ajuste de arcos no converge (R = 1.35 pasos contra 1.80 esperado a z 145.6 mm): ningún vecino muestra un arco, así que con arcos no se puede medir el eje a esta z.
+  uniformidad de cada vecino en el ROI (mín/máx de las medias por cuadrante del cociente vecino/central; 1 = sin borde): (15, 14) 0.42, (15, 15) 0.31, (15, 16) 0.61, (16, 13) 0.39, (16, 14) 0.98, (16, 16) 0.99, (16, 17) 0.82, (17, 13) 0.08, (17, 17) 0.09, (18, 13) 0.58, (18, 14) 1.00, (18, 16) 0.96, (18, 17) 0.76, (19, 14) 0.64, (19, 15) 0.09, (19, 16) 0.73
+  [CORREGIR] el vecino (17, 13) tiene un borde cruzando el ROI (uniformidad 0.08 < 0.85): ese LED está a caballo. Volver al ROI centrado en el eje (bueno 21/10: 4000,1942) o revisar z.
+  resultado: /tmp/claude-1000/eje_entre_dias/2026-11-19.2048ms-sinmuestra.azul.1000.json   (12.0 s)

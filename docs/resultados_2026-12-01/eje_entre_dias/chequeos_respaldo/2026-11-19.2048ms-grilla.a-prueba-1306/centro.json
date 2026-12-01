@@ -1,0 +1,21 @@
+{
+ "ok": false,
+ "fecha": "2026-11-19 13:09",
+ "carpeta": "/home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-11-19.2048ms-grilla.a-prueba-1306",
+ "led": [
+  17,
+  15
+ ],
+ "desvio_pasos": [
+  0.1555,
+  -0.0032
+ ],
+ "offset_roi": [
+  4160,
+  1626
+ ],
+ "offset_sugerido": [
+  4160,
+  1202
+ ]
+}

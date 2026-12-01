@@ -1,0 +1,21 @@
+{
+ "ok": false,
+ "fecha": "2026-10-27 15:37",
+ "carpeta": "/home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-27-blue-prueba-1536",
+ "led": [
+  17,
+  15
+ ],
+ "desvio_pasos": [
+  -0.0905,
+  0.0029
+ ],
+ "offset_roi": [
+  4000,
+  874
+ ],
+ "offset_sugerido": [
+  4000,
+  1194
+ ]
+}

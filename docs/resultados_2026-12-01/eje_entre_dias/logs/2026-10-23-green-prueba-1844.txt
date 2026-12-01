@@ -1,0 +1,12 @@
+/usr/bin/python3 /home/chanoscopio/Documents/LucasC/reproducible-research-template/scripts/precaptura.py centro /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-23-green-prueba-1844 --offset 4000,1942 --z-mm 102.0 --png /tmp/claude-1000/eje_entre_dias/2026-10-23-green-prueba-1844.png --color g --dark /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-23-green-prueba-1844-dark
+
+== precaptura centro: /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-23-green-prueba-1844
+   LED objetivo (17, 15), ROI actual OffsetX 4000, OffsetY 1942, z 102 mm, paso 3538 px/LED, oscuro: carpeta
+  LEDs de borde a z 102 mm (radio BF esperado 1.26 pasos): [(16, 14), (16, 15), (16, 16), (17, 14), (17, 16), (18, 14), (18, 15), (18, 16)]
+  imágenes: central 8 ms; vecinos (16, 14):128ms, (16, 15):8ms, (16, 16):128ms, (17, 14):8ms, (17, 16):8ms, (18, 14):128ms, (18, 15):8ms, (18, 16):128ms
+  (a) modelo de borde, todos los vecinos: desvío (fila, col) = (+0.142, +0.011) pasos; R = 4256 px = 1.203 pasos (calibración 1.258 a z 102 mm), ancho w = 252 px
+  (b) simetría de pares de la cruz: col +0.004 (+-0.007 mitades)
+  EJE ÓPTICO en LED fila 17.142, columna 15.004  ->  desvío (+0.142, +0.004) pasos = (+503, +14) px de ROI  [fuente: fila (a), col (b)]
+  [CORREGIR] eje corrido 0.142 pasos de (17, 15). Mover el ROI: OffsetX 4000 -> 4000 (+0 px), OffsetY 1942 -> 1438 (-504 px), ya redondeados al incremento de la cámara; luego repetir este chequeo (la estimación fina (b) recién vale cerca del centro).
+             El ROI ya es el bueno del 21/10 (4000,1942): si no se cambió a propósito, la matriz (o la cámara) se movió ~(+0.85, +0.02) mm en (filas, columnas); alternativa: volver a ponerla en su lugar.
+  figura: /tmp/claude-1000/eje_entre_dias/2026-10-23-green-prueba-1844.png   (9.1 s)

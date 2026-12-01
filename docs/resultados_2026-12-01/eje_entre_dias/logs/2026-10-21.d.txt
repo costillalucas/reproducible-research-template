@@ -1,0 +1,12 @@
+/usr/bin/python3 /home/chanoscopio/Documents/LucasC/reproducible-research-template/scripts/precaptura.py centro /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-21.d --offset 4000,1942 --z-mm 102.0 --png /tmp/claude-1000/eje_entre_dias/2026-10-21.d.png --color r --dark /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-21.d-dark
+
+== precaptura centro: /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-21.d
+   LED objetivo (17, 15), ROI actual OffsetX 4000, OffsetY 1942, z 102 mm, paso 3538 px/LED, oscuro: carpeta
+  LEDs de borde a z 102 mm (radio BF esperado 1.26 pasos): [(16, 14), (16, 15), (16, 16), (17, 14), (17, 16), (18, 14), (18, 15), (18, 16)]
+  imágenes: central 19 ms; vecinos (16, 14):119ms, (16, 15):19ms, (16, 16):119ms, (17, 14):19ms, (17, 16):19ms, (18, 14):119ms, (18, 15):19ms, (18, 16):119ms
+  (a) modelo de borde, todos los vecinos: desvío (fila, col) = (+0.086, +0.001) pasos; R = 4185 px = 1.183 pasos (calibración 1.258 a z 102 mm), ancho w = 223 px
+  (b) simetría de pares de la cruz: fila +0.013 (+-0.001 mitades), col +0.014 (+-0.008 mitades)
+  EJE ÓPTICO en LED fila 17.013, columna 15.014  ->  desvío (+0.013, +0.014) pasos = (+46, +49) px de ROI  [fuente: fila (b), col (b)]
+             (a) y (b) difieren 0.073 pasos: normal con el eje centrado (los arcos caen fuera del ROI y (a) es poco fiable); vale (b).
+  [OK]       eje centrado sobre (17, 15) (|desvío| = 0.019 < 0.05 paso). No tocar el ROI.
+  figura: /tmp/claude-1000/eje_entre_dias/2026-10-21.d.png   (9.5 s)

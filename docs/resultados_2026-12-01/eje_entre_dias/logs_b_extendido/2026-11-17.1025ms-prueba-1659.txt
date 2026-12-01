@@ -1,0 +1,12 @@
+  (z 143.5 mm lejos de la calibración a 102 mm: se ajusta también px/paso)
+== precaptura centro: /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-11-17.1025ms-prueba-1659
+   LED objetivo (17, 15), ROI actual OffsetX 3968, OffsetY 1966, z 143.5 mm, paso 2515 px/LED, oscuro: carpeta
+  LEDs de borde a z 143.5 mm (radio BF esperado 1.77 pasos): [(15, 14), (15, 15), (15, 16), (16, 13), (16, 14), (16, 16), (16, 17), (17, 13), (17, 17), (18, 13), (18, 14), (18, 16), (18, 17), (19, 14), (19, 15), (19, 16)]
+  [CORREGIR] faltan LEDs de borde en cruz [(15, 14), (15, 15), (15, 16), (16, 13), (16, 17), (17, 13), (18, 13), (18, 17), (19, 14), (19, 15), (19, 16)]: hacen falta los 4 (y mejor también los otros). Tomar la prueba con el script de captura actualizado (incluye los LEDs de borde para su Z_MM).
+  imágenes: central 8 ms; vecinos (16, 14):128ms, (16, 16):128ms, (17, 17):128ms, (18, 14):128ms, (18, 16):128ms
+  (a) modelo de borde, todos los vecinos: desvío (fila, col) = (-0.624, -0.587) pasos; R = 16172 px = 1.677 pasos (calibración 1.770 a z 143.5 mm), ancho w = 10 px, s = 9643 px/paso
+  (b) simetría de pares: no aplicable (eje lejos o falta un par de la cruz) -> se usa (a); repetir tras corregir
+  EJE ÓPTICO en LED fila 16.376, columna 14.413  ->  desvío (-0.624, -0.587) pasos = (-6018, -5657) px de ROI  [fuente: fila (a), col (a)]
+  [CORREGIR] radio BF 1.677 pasos lejos de 1.770 (z 143.5 mm): ¿z mal anotado, el objetivo o el color? Rehacer la calibración de arcos (visionpoint) antes de confiar en px/paso.
+  [CORREGIR] eje corrido 0.857 pasos de (17, 15). Mover el ROI: OffsetX 3968 -> 9632 (+5664 px), OffsetY 1966 -> 7984 (+6018 px), ya redondeados al incremento de la cámara; luego repetir este chequeo (la estimación fina (b) recién vale cerca del centro).
+  figura: /tmp/claude-1000/eje_entre_dias/b/2026-11-17.1025ms-prueba-1659.png   (13.3 s)

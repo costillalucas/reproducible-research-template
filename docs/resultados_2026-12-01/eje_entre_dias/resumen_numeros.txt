@@ -1,0 +1,11 @@
+sigma_a (dispersión robusta de (a)-(b), n=195 componentes): 0.031 pasos; mediana (a)-(b) -0.001
+s_eff z~143.5 desde 7 cambios de ROI: 4559 px/paso (1 sigma: 4133-5083); s ajustado por (a) (espaciado de arcos), mediana 2639 (n=35); modelo pupila de entrada a 324 mm: 3224; 1/z: 2515
+   par 1724->1730 2026-11-17 fila: ΔO -210 px, Δdesvío -0.036 -> s 5833
+   par 1724->1730 2026-11-17 col: ΔO +160 px, Δdesvío +0.052 -> s 3077
+   par 1730->1732 2026-11-17 fila: ΔO -130 px, Δdesvío -0.039 -> s 3333
+   par 1306->1311 2026-11-19 fila: ΔO -424 px, Δdesvío -0.090 -> s 4711
+   par 1318->1322 2026-11-19 fila: ΔO -194 px, Δdesvío -0.026 -> s 7462
+   par 1204->1209 2026-11-20 fila: ΔO -166 px, Δdesvío -0.043 -> s 3860
+   par 1204->1209 2026-11-20 col: ΔO -96 px, Δdesvío -0.036 -> s 2667
+registro vs re-medido: n=36, |Δ| máx 0.417 (2026-11-17.1025ms-prueba-1632); n con |Δ|>0.005: 1
+   2026-11-17.1025ms-prueba-1632: Δ fila -0.417, col +0.387

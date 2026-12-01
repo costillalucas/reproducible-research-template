@@ -1,0 +1,13 @@
+/usr/bin/python3 /home/chanoscopio/Documents/LucasC/reproducible-research-template/scripts/precaptura.py centro /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-11-13-prueba-1153 --offset 3968,1966 --z-mm 102.0 --png /tmp/claude-1000/eje_entre_dias/2026-11-13-prueba-1153.png --color r --dark /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-11-13-prueba-1153-dark
+
+== precaptura centro: /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-11-13-prueba-1153
+   LED objetivo (17, 15), ROI actual OffsetX 3968, OffsetY 1966, z 102 mm, paso 3538 px/LED, oscuro: carpeta
+  LEDs de borde a z 102 mm (radio BF esperado 1.26 pasos): [(16, 14), (16, 15), (16, 16), (17, 14), (17, 16), (18, 14), (18, 15), (18, 16)]
+  imágenes: central 8 ms; vecinos (16, 14):128ms, (16, 15):8ms, (16, 16):128ms, (17, 14):8ms, (17, 16):8ms, (18, 14):128ms, (18, 15):8ms, (18, 16):128ms
+  (a) modelo de borde, todos los vecinos: desvío (fila, col) = (+0.047, -0.048) pasos; R = 3675 px = 1.039 pasos (calibración 1.258 a z 102 mm), ancho w = 33 px
+  (b) simetría de pares de la cruz: fila -0.070 (+-0.002 mitades), col +0.070 (+-0.102 mitades)
+  EJE ÓPTICO en LED fila 16.930, columna 15.070  ->  desvío (-0.070, +0.070) pasos = (-248, +247) px de ROI  [fuente: fila (b), col (b)]
+  [CORREGIR] radio BF 1.039 pasos lejos de 1.258 (z 102 mm): ¿z mal anotado, el objetivo o el color? Rehacer la calibración de arcos (visionpoint) antes de confiar en px/paso.
+             (a) y (b) difieren 0.117 pasos: normal con el eje centrado (los arcos caen fuera del ROI y (a) es poco fiable); vale (b).
+  [CORREGIR] eje corrido 0.099 pasos de (17, 15). Mover el ROI: OffsetX 3968 -> 3712 (-256 px), OffsetY 1966 -> 2214 (+248 px), ya redondeados al incremento de la cámara; luego repetir este chequeo.
+  figura: /tmp/claude-1000/eje_entre_dias/2026-11-13-prueba-1153.png   (9.9 s)

@@ -1,0 +1,12 @@
+/usr/bin/python3 /home/chanoscopio/Documents/LucasC/reproducible-research-template/scripts/precaptura.py centro /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-11-20.2048ms-red.b --offset 4064,842 --z-mm 143.5 --png /tmp/claude-1000/eje_entre_dias/2026-11-20.2048ms-red.b.png --color r --dark /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-11-20.2048ms-red.b-dark
+
+  (z 143.5 mm lejos de la calibración a 102 mm: se ajusta también px/paso)
+== precaptura centro: /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-11-20.2048ms-red.b
+   LED objetivo (17, 15), ROI actual OffsetX 4064, OffsetY 842, z 143.5 mm, paso 2515 px/LED, oscuro: carpeta
+  LEDs de borde a z 143.5 mm (radio BF esperado 1.77 pasos): [(15, 14), (15, 15), (15, 16), (16, 13), (16, 14), (16, 16), (16, 17), (17, 13), (17, 17), (18, 13), (18, 14), (18, 16), (18, 17), (19, 14), (19, 15), (19, 16)]
+  imágenes: central 37 ms; vecinos (15, 14):545ms, (15, 15):545ms, (15, 16):545ms, (16, 13):545ms, (16, 14):37ms, (16, 16):37ms, (16, 17):545ms, (17, 13):545ms, (17, 17):545ms, (18, 13):545ms, (18, 14):37ms, (18, 16):37ms, (18, 17):545ms, (19, 14):545ms, (19, 15):545ms, (19, 16):545ms
+  (a) modelo de borde, todos los vecinos: desvío (fila, col) = (-0.076, -0.012) pasos; R = 4627 px = 1.746 pasos (calibración 1.770 a z 143.5 mm), ancho w = 100 px, s = 2649 px/paso
+  (b) simetría de pares de la cruz: fila -0.046 (+-0.005 mitades), col -0.014 (+-0.004 mitades)
+  EJE ÓPTICO en LED fila 16.954, columna 14.986  ->  desvío (-0.046, -0.014) pasos = (-122, -38) px de ROI  [fuente: fila (b), col (b)]
+  [OK]       eje centrado sobre (17, 15) (|desvío| = 0.048 < 0.05 paso). No tocar el ROI.
+  figura: /tmp/claude-1000/eje_entre_dias/2026-11-20.2048ms-red.b.png   (13.9 s)

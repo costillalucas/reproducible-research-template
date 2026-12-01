@@ -1,0 +1,11 @@
+  (z 143.5 mm lejos de la calibración a 102 mm: se ajusta también px/paso)
+== precaptura centro: /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-11-19.2048ms-grilla.a-prueba-1306
+   LED objetivo (17, 15), ROI actual OffsetX 4160, OffsetY 1626, z 143.5 mm, paso 2515 px/LED, oscuro: carpeta
+  LEDs de borde a z 143.5 mm (radio BF esperado 1.77 pasos): [(15, 14), (15, 15), (15, 16), (16, 13), (16, 14), (16, 16), (16, 17), (17, 13), (17, 17), (18, 13), (18, 14), (18, 16), (18, 17), (19, 14), (19, 15), (19, 16)]
+  imágenes: central 8 ms; vecinos (15, 14):128ms, (15, 15):128ms, (15, 16):128ms, (16, 13):128ms, (16, 14):8ms, (16, 16):8ms, (16, 17):128ms, (17, 13):128ms, (17, 17):128ms, (18, 13):128ms, (18, 14):8ms, (18, 16):8ms, (18, 17):128ms, (19, 14):128ms, (19, 15):128ms, (19, 16):128ms
+  (a) modelo de borde, todos los vecinos: desvío (fila, col) = (+0.156, -0.001) pasos; R = 4997 px = 1.833 pasos (calibración 1.770 a z 143.5 mm), ancho w = 112 px, s = 2727 px/paso
+  (b) simetría de pares de la cruz: fila +0.071 (+-0.011 mitades), col -0.003 (+-0.006 mitades)
+  EJE ÓPTICO en LED fila 17.071, columna 14.997  ->  desvío (+0.071, -0.003) pasos = (+194, -9) px de ROI  [fuente: fila (b), col (b)]
+             (a) y (b) difieren 0.084 pasos: normal con el eje centrado (los arcos caen fuera del ROI y (a) es poco fiable); vale (b).
+  [CORREGIR] eje corrido 0.071 pasos de (17, 15). Mover el ROI: OffsetX 4160 -> 4160 (+0 px), OffsetY 1626 -> 1432 (-194 px), ya redondeados al incremento de la cámara; luego repetir este chequeo.
+  figura: /tmp/claude-1000/eje_entre_dias/b/2026-11-19.2048ms-grilla.a-prueba-1306.png   (16.6 s)

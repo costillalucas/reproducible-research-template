@@ -1,0 +1,21 @@
+{
+ "ok": false,
+ "fecha": "2026-11-17 16:33",
+ "carpeta": "/home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-11-17.1025ms-prueba-1632",
+ "led": [
+  17,
+  15
+ ],
+ "desvio_pasos": [
+  0.2159,
+  -0.1519
+ ],
+ "offset_roi": [
+  4960,
+  1234
+ ],
+ "offset_sugerido": [
+  5504,
+  470
+ ]
+}

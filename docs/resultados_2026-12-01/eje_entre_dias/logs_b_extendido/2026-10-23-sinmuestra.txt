@@ -1,0 +1,10 @@
+== precaptura centro: /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-23-sinmuestra
+   LED objetivo (17, 15), ROI actual OffsetX 4000, OffsetY 1942, z 102 mm, paso 3538 px/LED, oscuro: carpeta
+  LEDs de borde a z 102 mm (radio BF esperado 1.26 pasos): [(16, 14), (16, 15), (16, 16), (17, 14), (17, 16), (18, 14), (18, 15), (18, 16)]
+  imágenes: central 17 ms; vecinos (16, 14):118ms, (16, 15):17ms, (16, 16):118ms, (17, 14):17ms, (17, 16):17ms, (18, 14):118ms, (18, 15):17ms, (18, 16):118ms
+  (a) modelo de borde, todos los vecinos: desvío (fila, col) = (+0.133, -0.009) pasos; R = 4191 px = 1.185 pasos (calibración 1.258 a z 102 mm), ancho w = 216 px
+  (b) simetría de pares de la cruz: fila +0.022 (+-0.008 mitades), col +0.015 (+-0.007 mitades)
+  EJE ÓPTICO en LED fila 17.022, columna 15.015  ->  desvío (+0.022, +0.015) pasos = (+78, +54) px de ROI  [fuente: fila (b), col (b)]
+             (a) y (b) difieren 0.111 pasos: normal con el eje centrado (los arcos caen fuera del ROI y (a) es poco fiable); vale (b).
+  [OK]       eje centrado sobre (17, 15) (|desvío| = 0.027 < 0.05 paso). No tocar el ROI.
+  figura: /tmp/claude-1000/eje_entre_dias/b/2026-10-23-sinmuestra.png   (13.0 s)

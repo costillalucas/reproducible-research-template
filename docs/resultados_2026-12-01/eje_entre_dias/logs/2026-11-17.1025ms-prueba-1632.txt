@@ -1,0 +1,13 @@
+/usr/bin/python3 /home/chanoscopio/Documents/LucasC/reproducible-research-template/scripts/precaptura.py centro /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-11-17.1025ms-prueba-1632 --offset 4960,1234 --z-mm 143.5 --png /tmp/claude-1000/eje_entre_dias/2026-11-17.1025ms-prueba-1632.png --color r --dark /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-11-17.1025ms-prueba-1632-dark
+
+  (z 143.5 mm lejos de la calibración a 102 mm: se ajusta también px/paso)
+== precaptura centro: /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-11-17.1025ms-prueba-1632
+   LED objetivo (17, 15), ROI actual OffsetX 4960, OffsetY 1234, z 143.5 mm, paso 2515 px/LED, oscuro: carpeta
+  LEDs de borde a z 143.5 mm (radio BF esperado 1.77 pasos): [(15, 14), (15, 15), (15, 16), (16, 13), (16, 14), (16, 16), (16, 17), (17, 13), (17, 17), (18, 13), (18, 14), (18, 16), (18, 17), (19, 14), (19, 15), (19, 16)]
+  [CORREGIR] faltan LEDs de borde en cruz [(15, 14), (15, 15), (15, 16), (16, 13), (16, 17), (17, 13), (18, 13), (18, 17), (19, 14), (19, 15), (19, 16)]: hacen falta los 4 (y mejor también los otros). Tomar la prueba con el script de captura actualizado (incluye los LEDs de borde para su Z_MM).
+  imágenes: central 8 ms; vecinos (16, 14):128ms, (16, 16):128ms, (17, 17):128ms, (18, 14):128ms, (18, 16):128ms
+  (a) modelo de borde, todos los vecinos: desvío (fila, col) = (-0.201, +0.235) pasos; R = 4182 px = 1.751 pasos (calibración 1.770 a z 143.5 mm), ancho w = 111 px, s = 2388 px/paso
+  (b) simetría de pares: no aplicable (eje lejos o falta un par de la cruz) -> se usa (a); repetir tras corregir
+  EJE ÓPTICO en LED fila 16.799, columna 15.235  ->  desvío (-0.201, +0.235) pasos = (-480, +560) px de ROI  [fuente: fila (a), col (a)]
+  [CORREGIR] eje corrido 0.309 pasos de (17, 15). Mover el ROI: OffsetX 4960 -> 4384 (-576 px), OffsetY 1234 -> 1714 (+480 px), ya redondeados al incremento de la cámara; luego repetir este chequeo (la estimación fina (b) recién vale cerca del centro).
+  figura: /tmp/claude-1000/eje_entre_dias/2026-11-17.1025ms-prueba-1632.png   (5.2 s)

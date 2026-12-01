@@ -1,0 +1,11 @@
+/usr/bin/python3 /home/chanoscopio/Documents/LucasC/reproducible-research-template/scripts/precaptura.py centro /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-20-luzsinmuestra --offset 4032,3040 --z-mm 102.0 --png /tmp/claude-1000/eje_entre_dias/2026-10-20-luzsinmuestra.png --color r
+
+== precaptura centro: /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-20-luzsinmuestra
+   LED objetivo (17, 15), ROI actual OffsetX 4032, OffsetY 3040, z 102 mm, paso 3538 px/LED, oscuro: nivel fijo 188
+  LEDs de borde a z 102 mm (radio BF esperado 1.26 pasos): [(16, 14), (16, 15), (16, 16), (17, 14), (17, 16), (18, 14), (18, 15), (18, 16)]
+  imágenes: central 5 ms; vecinos (16, 14):257ms, (16, 15):128ms, (16, 16):257ms, (17, 14):5ms, (17, 16):5ms, (18, 14):10ms, (18, 15):5ms, (18, 16):10ms
+  (a) modelo de borde, todos los vecinos: desvío (fila, col) = (+0.273, +0.007) pasos; R = 4187 px = 1.183 pasos (calibración 1.258 a z 102 mm), ancho w = 97 px
+  (b) simetría de pares de la cruz: col -0.001 (+-0.001 mitades)
+  EJE ÓPTICO en LED fila 17.273, columna 14.999  ->  desvío (+0.273, -0.001) pasos = (+966, -4) px de ROI  [fuente: fila (a), col (b)]
+  [CORREGIR] eje corrido 0.273 pasos de (17, 15). Mover el ROI: OffsetX 4032 -> 4032 (+0 px), OffsetY 3040 -> 2074 (-966 px), ya redondeados al incremento de la cámara; luego repetir este chequeo (la estimación fina (b) recién vale cerca del centro).
+  figura: /tmp/claude-1000/eje_entre_dias/2026-10-20-luzsinmuestra.png   (10.6 s)

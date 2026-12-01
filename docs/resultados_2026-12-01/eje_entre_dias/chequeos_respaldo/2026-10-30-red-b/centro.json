@@ -1,0 +1,21 @@
+{
+ "ok": false,
+ "fecha": "2026-10-30 13:32",
+ "carpeta": "/home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-30-red-b",
+ "led": [
+  17,
+  15
+ ],
+ "desvio_pasos": [
+  -0.3085,
+  0.0119
+ ],
+ "offset_roi": [
+  4000,
+  874
+ ],
+ "offset_sugerido": [
+  3968,
+  1966
+ ]
+}
