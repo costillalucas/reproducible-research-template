@@ -1,0 +1,97 @@
+==================================================================
+ Reconstrucción de: 2026-10-21.500   21/10 16:04
+ darks muestra: /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-21-dark
+ darks flat:    /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-21-dark
+ flat:          /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-21-sinmuestra
+ opciones:      --recorte 140,560 --epocas 40 --validar
+==================================================================
+
+---------- 1. LEYENDO LA CAPTURA ----------
+  muestra: /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-21.500  (225 LEDs, imágenes 1120x1120)
+  flat:    /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-21-sinmuestra
+  oscuros: muestra /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-21-dark
+
+---------- 2. RECORTE ----------
+  filas 140:540, columnas 560:960  (400 px = 516 µm), elegido a mano (--recorte)
+  offset del LED por la posición del recorte: y +0.373 mm, x -0.339 mm
+  zonas muy oscuras (muestra/flat < 0.5) dentro del recorte: 5.8 %
+  [SUGERENCIA] hay bastantes manchas oscuras; un recorte más limpio: --recorte 20,20 (3.4 % oscuro), o --recorte auto
+
+---------- 3. PREPROCESADO (oscuro, flat, máscara, promedio de frames) ----------
+  oscuros (cuentas medias): 5 ms 188.3, 8 ms 188.8, 128 ms 188.4, 257 ms 188.8
+  polvo/manchas del sensor enmascarados: 332 px (0.21 % del recorte)
+  45/225 LEDs leídos (2 s)
+  90/225 LEDs leídos (3 s)
+  135/225 LEDs leídos (4 s)
+  180/225 LEDs leídos (5 s)
+  225/225 LEDs leídos (7 s)
+  exposiciones usadas en la muestra: 8 ms (5 LEDs), 128 ms (8 LEDs), 257 ms (212 LEDs)
+  frames por LED: 1 frame (2 LEDs), 2 frames (223 LEDs)
+  [AVISO] se descartaron 3 frame(s) casi a oscuras (defecto de adquisición):
+     - muestra LED (10, 8) 257 ms frame 1: 4.5 cuentas sobre oscuro contra 7.9 de los otros
+     - muestra LED (15, 15) 128 ms frame 1: 6.9 cuentas sobre oscuro contra 100.4 de los otros
+     - flat LED (15, 15) 128 ms frame 1: 1.1 cuentas sobre oscuro contra 5.0 de los otros
+  sin píxeles saturados en el recorte
+  preprocesado listo en 25 s
+
+---------- 4. RECONSTRUCCIÓN ----------
+  geometría: z 102 mm, píxel 1.290 µm, NA 0.0669, λ 0.63 µm, factor 3 -> píxel reconstruido 0.430 µm
+  LEDs de campo claro (BF): [(17, 15), (16, 15), (17, 14), (17, 16), (18, 15)]
+  40 épocas, 3 reconstrucción(es) en 3 núcleo(s) (la completa + 2 mitades para validar)
+  [reconstrucción] época   5/40 ( 12 %)  error 0.0483  lleva  0.5 min, faltan ~ 3.6 min
+  [reconstrucción] época  10/40 ( 25 %)  error 0.0416  lleva  1.1 min, faltan ~ 3.3 min
+  [reconstrucción] época  15/40 ( 38 %)  error 0.0397  lleva  1.7 min, faltan ~ 2.8 min
+  [reconstrucción] época  20/40 ( 50 %)  error 0.0387  lleva  2.2 min, faltan ~ 2.2 min
+  [validación mitad A] época  40/40 (100 %)  error 0.0193  lleva  2.2 min, faltan ~ 0.0 min
+  [validación mitad B] época  40/40 (100 %)  error 0.0313  lleva  2.2 min, faltan ~ 0.0 min
+  [reconstrucción] época  25/40 ( 62 %)  error 0.0381  lleva  2.5 min, faltan ~ 1.5 min
+  [reconstrucción] época  30/40 ( 75 %)  error 0.0376  lleva  2.8 min, faltan ~ 0.9 min
+  [reconstrucción] época  35/40 ( 88 %)  error 0.0373  lleva  3.1 min, faltan ~ 0.4 min
+  [reconstrucción] época  40/40 (100 %)  error 0.0371  lleva  3.4 min, faltan ~ 0.0 min
+  reconstrucción lista en 3.4 min
+
+---------- 5. MÉTRICAS Y FIGURA ----------
+RECONSTRUCCIÓN FPM de 2026-10-21.500   (21/10/2026 16:08)
+==============================================================================
+muestra:            /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-21.500
+flat:               /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-21-sinmuestra
+oscuros muestra:    /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-21-dark
+oscuros flat:       /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-21-dark
+color:              red
+recorte:            filas 140:540, columnas 560:960  (400 px = 516 µm), elegido a mano (--recorte)
+offset LED:         y +0.373 mm, x -0.339 mm  (0.001696 mm por px de corrimiento del recorte)
+geometría:          z 102 mm, píxel cámara en la muestra 1.290 µm, NA 0.0669, factor 3, píxel reconstruido 0.4300 µm
+LEDs BF:            [(17, 15), (16, 15), (17, 14), (17, 16), (18, 15)]
+exposiciones:       8 ms x5, 128 ms x8, 257 ms x212
+frames descartados: 3
+                    - muestra LED (10, 8) 257 ms frame 1: 4.5 cuentas sobre oscuro contra 7.9 de los otros
+                    - muestra LED (15, 15) 128 ms frame 1: 6.9 cuentas sobre oscuro contra 100.4 de los otros
+                    - flat LED (15, 15) 128 ms frame 1: 1.1 cuentas sobre oscuro contra 5.0 de los otros
+saturados:          0 LEDs con píxeles saturados en el recorte (enmascarados)
+polvo enmascarado:  332 px (0.21 %)
+épocas:             40   (solver A+init, paso 0.3 con rampa)
+tiempo:             total 4.1 min (preprocesado 0.5, reconstrucción 3.4), 3 núcleo(s)
+
+MÉTRICAS
+------------------------------------------------------------------------------
+R de ajuste (todos los LEDs que usó):  0.630
+    R = error de la predicción del modelo / variación de la imagen medida. 0 = perfecta, 1 = no explica nada.
+C3 artefacto de grilla (lattice):      2.9e-04   (OK; pasa si <= 0.01)
+C1 R held-out (validación por mitades): 0.878   (mitad A 0.880, mitad B 0.876; 145 LEDs de anillo < 7 no vistos)
+    sin FPM (solo la imagen BF agrandada): 0.995;  piso de ruido: 0.058
+    -> C1 PASA (pide R <= 0.895). Con R = 0.88 el modelo explica ~23 % de la variación de las imágenes que no vio.
+    (los INFORME usan 5 folds; con 2 mitades cada reconstrucción ve la mitad de los LEDs y R sale ~0.01 más alto/peor)
+
+ARCHIVOS
+------------------------------------------------------------------------------
+reconstruccion.png   arriba: el recorte entero; abajo: zoom del centro (recuadro amarillo). Columnas:
+                     1) imagen cruda del LED central dividida por el flat (resolución del objetivo solo),
+                     2) amplitud reconstruida, 3) fase reconstruida relativa (sin la fase de baja frecuencia).
+                     Si la reconstrucción funciona, 2 y 3 muestran más detalle que 1 en el mismo lugar.
+objeto_complejo.npy  objeto complejo 1200x1200, píxel 0.4300 µm (np.load; np.abs = amplitud, np.angle = fase)
+objeto_mitadA/B.npy  reconstrucciones con cada mitad de los LEDs (para comparar entre sí)
+datos/prep.npz       imágenes preprocesadas (S muestra, F flat en cuentas/ms, máscara SAT)
+registro.txt         todo lo que se imprimió en pantalla
+
+SALIDA: /home/chanoscopio/Documents/AleYLu/reconstrucciones/2026-10-21.500_1604
+CODIGO_SALIDA 0

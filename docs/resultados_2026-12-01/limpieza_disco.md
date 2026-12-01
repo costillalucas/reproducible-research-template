@@ -1,0 +1,18 @@
+# Limpieza de disco 01/12/2026 — qué datos derivados ya no están (para reproducibilidad)
+
+Disco 53 → 146 GB libres. **Ningún crudo de captura se borró** salvo 37 pruebas de centrado (su centro quedó en
+`eje_entre_dias/centros.csv`). Informe completo y listas de rutas (fuera del repo, porque nombra datos de otras personas):
+`~/Documents/LucasC/archivo_limpieza_2026-12-01/` (`INFORME.md`, `borrados_*.txt`).
+
+## Lo que un script de este repo puede no encontrar
+
+| Qué | Dónde | Cómo regenerarlo |
+|---|---|---|
+| `organizado/` de las capturas 20/10–24/11 y dic 2025/abr 2026 (se conserva en `2025-12-12` elefante, `2026-09-28.b` y el lote 13/11) | `AleYLu/imagenes_tomadas/<toma>/organizado` | `ptyco-full-simulator/imagenes_organiza.py` desde `imagen_frame_*` (organizado = promedio truncado; en tomas de 1 frame era idéntico al crudo) |
+| `datos/prep.npz` de todas las reconstrucciones salvo `2026-11-03-red_1311` | `AleYLu/reconstrucciones/*/datos/` | `./reconstruir.sh <toma>` (código actual; los de octubre no saldrán bit-idénticos: el código cambió en noviembre) |
+| `snapshots/` por época, salvo `2026-11-19/azul1000_lado*` y `plan_2026-11-04/epocas_*` (los lee `epocas.py`) | idem | re-reconstruir |
+| Todos los `.npy/.npz` (incluido el objeto final) de 15 reconstrucciones de octubre no citadas: `2026-10-21_1632`, `2026-10-21.500_1604/1617`, `2026-10-23_1520`, `2026-10-23_geo_*` (7), `2026-10-23_tam200*`, `2026-10-23_tam400`, `2026-10-23_tam400_na074` | idem; quedan `resumen.txt` y `reconstruccion.png` | resúmenes también copiados en `docs/resultados_2026-10-23/resumenes_reconstrucciones/` |
+| Arrays de simulaciones `ptyco-full-simulator/pruebas_2026-05…09` y npz de `códigos_by_codex/paper_2018_autocalibracion`, `paper_2014_epry` | quedan CSV, PNG, código e informes `.md` | re-correr las simulaciones |
+| Mapas por exposición (Avg/Var y variantes) de la caracterización de cámara 2024 | `LucasC/Imagenes`; ver `LEEME_limpieza_2026-12-01.md` ahí | ACCeNT o `Programas/AccentCopy.py` desde los crudos |
+
+Se conservan los objetos finales (`objeto_*.npy`), métricas, figuras y `resumen.txt` de todas las reconstrucciones citadas.

@@ -1,0 +1,35 @@
+RECONSTRUCCIÓN FPM de 2026-10-29-blue   (29/10/2026 15:26)
+==============================================================================
+muestra:            /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-29-blue
+flat:               /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-27-blue-b-sinmuestra
+oscuros muestra:    /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-29-blue-dark
+oscuros flat:       /home/chanoscopio/Documents/AleYLu/imagenes_tomadas/2026-10-27-blue-b-sinmuestra-dark
+color:              blue  (NO calibrado: orientativo)
+recorte:            filas 290:690, columnas 415:815  (400 px = 516 µm), elegido a mano (--recorte)
+ROI cámara:         OffsetX 4000, OffsetY 1942  (origen: --offset-roi (dado a mano))
+offset LED:         y +0.119 mm, x -0.093 mm  (0.001696 mm por px entre el centro del recorte en el sensor y el eje calibrado, ROI 4000,1942 + 560 px)
+geometría:          z 102 mm, píxel cámara en la muestra 1.290 µm, NA 0.0669, factor 5, píxel reconstruido 0.2580 µm
+LEDs BF:            [(17, 15), (16, 15), (17, 14), (17, 16), (18, 15)]
+exposiciones:       16 ms x5, 129 ms x4, 646 ms x12, 1025 ms x16
+frames descartados: 0
+saturados:          0 LEDs con píxeles saturados en el recorte (enmascarados)
+polvo enmascarado:  357 px (0.22 %)
+épocas:             160   (solver A+init, paso 0.3 con rampa)
+tiempo:             total 2.1 min (preprocesado 0.1, reconstrucción 1.8), 1 núcleo(s)
+
+MÉTRICAS
+------------------------------------------------------------------------------
+R de ajuste (todos los LEDs que usó):  0.628
+    R = error de la predicción del modelo / variación de la imagen medida. 0 = perfecta, 1 = no explica nada.
+C3 artefacto de grilla (lattice):      1.6e-02   (ALTO; pasa si <= 0.01)
+sin FPM (referencia de R, anillos < 7): 0.921.  Para la validación (C1) correr con --validar.
+
+ARCHIVOS
+------------------------------------------------------------------------------
+reconstruccion.png   arriba: el recorte entero; abajo: zoom del centro (recuadro amarillo). Columnas:
+                     1) imagen cruda del LED central dividida por el flat (resolución del objetivo solo),
+                     2) amplitud reconstruida, 3) fase reconstruida relativa (sin la fase de baja frecuencia).
+                     Si la reconstrucción funciona, 2 y 3 muestran más detalle que 1 en el mismo lugar.
+objeto_complejo.npy  objeto complejo 2000x2000, píxel 0.2580 µm (np.load; np.abs = amplitud, np.angle = fase)
+datos/prep.npz       imágenes preprocesadas (S muestra, F flat en cuentas/ms, máscara SAT)
+registro.txt         todo lo que se imprimió en pantalla
