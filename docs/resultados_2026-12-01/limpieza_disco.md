@@ -16,3 +16,15 @@ Disco 53 → 146 GB libres. **Ningún crudo de captura se borró** salvo 37 prue
 | Mapas por exposición (Avg/Var y variantes) de la caracterización de cámara 2024 | `LucasC/Imagenes`; ver `LEEME_limpieza_2026-12-01.md` ahí | ACCeNT o `Programas/AccentCopy.py` desde los crudos |
 
 Se conservan los objetos finales (`objeto_*.npy`), métricas, figuras y `resumen.txt` de todas las reconstrucciones citadas.
+
+## Compresión sin pérdida de los crudos (corrida 01/12 17:53 → 20:45)
+
+`scripts/comprimir_tiff.py ~/Documents/AleYLu/imagenes_tomadas --aplicar --workers 4` (nice 19, ionice idle).
+Deflate (zlib 6) dentro del mismo `.tiff`; cada archivo se releyó (tifffile + PIL) y se exigió igualdad exacta de píxeles
+antes del reemplazo atómico.
+
+- 49 597 TIFF, **49 597 comprimidos, 0 errores**, 0 salteados.
+- 133.40 GB → 51.01 GB (2.62x), **libera 82.39 GB**. Disco: 164 → 240 GB libres.
+- Registro por archivo: `~/Documents/AleYLu/compresion_registro.csv`; log: `~/Documents/AleYLu/compresion_log_2026-12-01.txt`.
+- Lectura sin cambios de código (tifffile, PIL, Fiji). No hace falta descomprimir; si alguna herramienta no leyera
+  deflate, `tifffile.imwrite(ruta, tifffile.imread(ruta))` lo devuelve a sin compresión.
